@@ -1,12 +1,11 @@
-# Ôn tập Toán 5 — Học kì 1 (EduRobot)
+# Cổng Ôn tập Học kì 1 Lớp 5 — 6 Môn học (EduRobot)
 
-Trang ôn tập độc lập gồm 5 phần (50 bài tập × 2 điểm = 100 điểm):
-1. Cộng số thập phân (10 bài từ dễ đến khó)
-2. Trừ số thập phân (10 bài từ dễ đến khó)
-3. Nhân số thập phân (10 bài từ dễ đến khó)
-4. Chia số thập phân (10 bài từ dễ đến khó)
-5. Toán có lời văn đặc trưng & Hình học HK1 (10 bài kèm hình minh họa SVG)
+Trang web ôn tập độc lập gồm Trang chủ tổng hợp (ontaphocky1.html / index.html) và 6 trang con cho từng môn học (thang 100 điểm/môn):
+1. **Toán học** (ontap-toan.html): 50 bài × 2đ = 100đ (Cộng, Trừ, Nhân, Chia số thập phân & Toán có lời văn, Hình học)
+2. **Tiếng Việt** (ontap-tiengviet.html): 25 bài × 4đ = 100đ
+3. **Khoa học** (ontap-khoahoc.html): 25 bài × 4đ = 100đ
+4. **Lịch sử và Địa lý** (ontap-lichsu-diali.html): 25 bài × 4đ = 100đ
+5. **Công nghệ** (ontap-congnghe.html): 20 bài × 5đ = 100đ
+6. **Tiếng Anh** (ontap-tienganh.html): 25 bài × 4đ = 100đ
 
-Hỗ trợ đăng nhập bằng tài khoản hệ thống EduRobot, chấm từng bài tự động, tổng kết điểm và bảng xếp hạng theo lớp.
-
-- Trang ôn tập: ontaptoanhk1.html (hoặc index.html)
+Hỗ trợ đăng nhập tài khoản EduRobot, chấm từng bài tự động, lưu kỷ lục lên Firestore và bảng xếp hạng theo lớp (5/1 – 5/8).
