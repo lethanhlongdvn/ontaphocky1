@@ -37,53 +37,54 @@
 <body class="flex flex-col min-h-screen">
 
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="max-w-6xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-3 flex flex-nowrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <a href="ontaphocky1.html" title="Về Trang chủ Ôn tập HK1"
-                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 font-black text-xs flex items-center gap-1.5 shrink-0 transition-colors">
-                    <span>←</span><span>6 Môn</span>
+                    class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200 font-black text-xs flex items-center gap-1 shrink-0 transition-colors">
+                    <span>←</span><span class="hidden sm:inline">6 Môn</span>
                 </a>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-base sm:text-xl font-black text-slate-900 truncate">📖 Tiếng Việt — Ôn tập HK1</h1>
-                        <span class="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-black uppercase">25 bài • 100đ</span>
-                    </div>
-                </div>
+                <h1 class="text-sm sm:text-xl font-black text-slate-900 truncate"><span class="sm:hidden">📖 Tiếng Việt</span><span class="hidden sm:inline">📖 Tiếng Việt — Ôn tập HK1</span></h1>
+                <span class="hidden md:inline-flex px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase shrink-0 bg-rose-50 text-rose-700 border-rose-200">25 bài • 100đ</span>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <div class="flex items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5">
-                    <span id="header-score" class="text-sm sm:text-base font-black text-rose-700">0/100</span>
-                    <span class="text-slate-300">|</span>
-                    <span id="header-correct" class="text-xs sm:text-sm font-extrabold text-emerald-700">0/25 câu</span>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 border rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 bg-rose-50 text-rose-700 border-rose-200">
+                    <span id="header-score" class="text-xs sm:text-base font-black text-rose-700">0/100</span>
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <span id="header-correct" class="hidden sm:inline text-xs sm:text-sm font-extrabold text-emerald-700">0/25 câu</span>
                 </div>
-                <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700">
+                <div class="hidden md:flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700">
                     <span class="text-sm">⏱️</span>
                     <span id="header-timer" class="text-xs sm:text-sm font-black tabular-nums">00:00</span>
                 </div>
-                <span id="sync-status-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                <span id="sync-status-pill" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
                     <span class="w-2 h-2 rounded-full bg-slate-400"></span> Chế độ khách
                 </span>
                 <div id="auth-logged-out">
-                    <button type="button" onclick="window.ontapOpenLoginModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm shadow-md shadow-blue-200">Đăng nhập</button>
+                    <button type="button" onclick="window.ontapOpenLoginModal()"
+                        class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] sm:text-sm shadow-md shadow-blue-200 transition-all active:scale-95 whitespace-nowrap">
+                        Đăng nhập
+                    </button>
                 </div>
-                <div id="auth-logged-in" class="hidden items-center gap-2">
-                    <div id="user-badge-box" class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-xl">
+                <div id="auth-logged-in" class="hidden items-center gap-1.5 sm:gap-2">
+                    <div id="user-badge-box" class="flex items-center gap-1.5 sm:gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl">
                         <span id="user-badge-icon" class="text-sm">🎒</span>
-                        <div class="leading-tight max-w-[130px] sm:max-w-[200px]">
-                            <div id="user-badge-name" class="text-xs font-black truncate">Học sinh</div>
-                            <div id="user-badge-meta" class="text-[10px] font-bold text-emerald-700 truncate">Lớp 5/1</div>
+                        <div class="leading-tight max-w-[85px] sm:max-w-[180px]">
+                            <div id="user-badge-name" class="text-[11px] sm:text-xs font-black truncate">Học sinh</div>
+                            <div id="user-badge-meta" class="text-[9px] sm:text-[10px] font-bold text-emerald-700 truncate">Lớp 5/1</div>
                         </div>
-                        <button type="button" onclick="window.ontapOpenClassPicker()" id="btn-change-class-inline" class="hidden px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-black">Chọn lớp</button>
+                        <button type="button" onclick="window.ontapOpenClassPicker()" id="btn-change-class-inline" class="hidden px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-black">Lớp</button>
                     </div>
-                    <button type="button" onclick="window.ontapLogout()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 border border-slate-200 font-bold text-xs">Đổi TK</button>
+                    <button type="button" onclick="window.ontapLogout()" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 border border-slate-200 font-bold text-[11px] sm:text-xs whitespace-nowrap">Đổi TK</button>
                 </div>
             </div>
         </div>
-        <div class="bg-slate-50 border-t border-slate-200/80">
-            <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto tab-scroll" id="subject-switcher-bar"></div>
-        </div>
     </header>
+
+    <!-- Thanh chuyển nhanh giữa 6 môn (cuộn cùng trang, không chiếm chiều cao cố định) -->
+    <div class="bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto tab-scroll" id="subject-switcher-bar"></div>
+    </div>
 
     <div id="guest-banner" class="bg-amber-50 border-b border-amber-200 px-4 py-2">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
@@ -95,7 +96,7 @@
         </div>
     </div>
 
-    <div class="bg-white border-b border-slate-200 sticky top-[105px] sm:top-[110px] z-30">
+    <div id="part-tabs-bar" class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-[54px] sm:top-[64px] z-30">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
             <div id="part-tabs" class="tab-scroll flex items-center gap-2 overflow-x-auto pb-1"></div>
         </div>
@@ -111,6 +112,7 @@
                 <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-slate-600">
                     <span>Đã làm: <strong id="progress-attempted" class="text-slate-900">0/25</strong></span>
                     <span>Đúng: <strong id="progress-correct" class="text-emerald-600">0/25</strong></span>
+                    <span class="md:hidden inline-flex items-center gap-1 text-slate-700">⏱️ <strong class="ontap-timer-display tabular-nums">00:00</strong></span>
                     <span>Kỷ lục: <strong id="progress-best" class="text-rose-600">0/100</strong></span>
                 </div>
             </div>

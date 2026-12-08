@@ -896,13 +896,13 @@
             const isStaff = ['teacher', 'admin', 'teacher-admin'].includes(state.profile.role);
             if (isStaff) {
                 if (badgeIcon) badgeIcon.textContent = state.profile.role === 'admin' ? '👑' : '👩‍🏫';
-                if (badgeBox) badgeBox.className = 'flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl';
+                if (badgeBox) badgeBox.className = 'flex items-center gap-1.5 sm:gap-2 bg-blue-50 border border-blue-200 text-blue-900 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl';
                 if (badgeName) badgeName.textContent = state.profile.name || 'Giáo viên';
                 if (badgeMeta) badgeMeta.textContent = state.profile.role === 'admin' ? 'Quản trị viên' : 'Giáo viên';
                 if (changeClassBtn) changeClassBtn.classList.add('hidden');
             } else {
                 if (badgeIcon) badgeIcon.textContent = '🎒';
-                if (badgeBox) badgeBox.className = 'flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-1.5 rounded-xl';
+                if (badgeBox) badgeBox.className = 'flex items-center gap-1.5 sm:gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl';
                 if (badgeName) badgeName.textContent = state.profile.name || 'Học sinh';
                 if (badgeMeta) badgeMeta.textContent = state.profile.studentClass ? `Lớp ${state.profile.studentClass}` : 'Chưa chọn lớp';
                 if (changeClassBtn) {
@@ -919,6 +919,7 @@
             if (guestBanner) guestBanner.classList.remove('hidden');
             updateSyncBadge('guest');
         }
+        syncStickyTabsOffset();
     }
 
     // =========================================================================
@@ -1023,19 +1024,19 @@
                             Chọn một môn bên dưới để làm bài luyện tập từng phần, chấm điểm tự động thang 100 điểm/môn, lưu tiến độ bằng tài khoản EduRobot và thi đua xếp hạng theo lớp.
                         </p>
                     </div>
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-                        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5 text-center">
-                            <div class="text-[11px] font-bold uppercase text-blue-100">Tổng 6 môn</div>
-                            <div class="text-2xl sm:text-3xl font-black mt-0.5">${total600}<span class="text-sm font-bold text-blue-100">/600</span></div>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0">
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-2.5 sm:p-3.5 text-center">
+                            <div class="text-[10px] sm:text-[11px] font-bold uppercase text-blue-100">Tổng 6 môn</div>
+                            <div class="text-xl sm:text-3xl font-black mt-0.5">${total600}<span class="text-xs sm:text-sm font-bold text-blue-100">/600</span></div>
                         </div>
-                        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5 text-center">
-                            <div class="text-[11px] font-bold uppercase text-blue-100">Đã tham gia</div>
-                            <div class="text-2xl sm:text-3xl font-black mt-0.5">${completedSubjects}<span class="text-sm font-bold text-blue-100">/6 môn</span></div>
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-2.5 sm:p-3.5 text-center">
+                            <div class="text-[10px] sm:text-[11px] font-bold uppercase text-blue-100">Đã làm</div>
+                            <div class="text-xl sm:text-3xl font-black mt-0.5">${completedSubjects}<span class="text-xs sm:text-sm font-bold text-blue-100">/6 môn</span></div>
                         </div>
-                        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5 text-center">
-                            <div class="text-[11px] font-bold uppercase text-blue-100">Trung bình</div>
-                            <div class="text-2xl sm:text-3xl font-black mt-0.5">${avg100}<span class="text-sm font-bold text-blue-100"> đ</span></div>
-                            <div class="text-[10px] font-extrabold text-blue-100">${overallRank.emoji} ${overallRank.label}</div>
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-2.5 sm:p-3.5 text-center">
+                            <div class="text-[10px] sm:text-[11px] font-bold uppercase text-blue-100">Trung bình</div>
+                            <div class="text-xl sm:text-3xl font-black mt-0.5">${avg100}<span class="text-xs sm:text-sm font-bold text-blue-100"> đ</span></div>
+                            <div class="text-[10px] font-extrabold text-blue-100 truncate">${overallRank.emoji} ${overallRank.label}</div>
                         </div>
                     </div>
                 </div>
@@ -1382,32 +1383,63 @@
                 </div>
             `;
         } else {
-            // Inline numeric expression (Toán phần 1-4)
+            // Numeric expression (Toán phần 1-4): câu dài tự xuống dòng trên mobile, câu ngắn giữ ô nhập sát dấu =
             const inputStateClass = rec.checked ? (rec.isCorrect ? 'is-correct' : 'is-wrong') : '';
-            const widthPx = Math.min(260, Math.max(120, String(rec.raw || '').length * 16 + 44));
-            bodyHtml = `
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex flex-nowrap items-center gap-3 overflow-x-auto py-1 max-w-full">
-                        <span class="text-lg sm:text-2xl font-black text-slate-800 whitespace-nowrap">${safeHtml(ex.prompt)}</span>
-                        <input type="text"
-                            id="input-ex-${ex.id}"
-                            data-ex-id="${ex.id}"
-                            value="${safeHtml(rec.raw || '')}"
-                            oninput="window.ontapAutoResizeInput(this)"
-                            onkeydown="window.ontapInputKeydown(event, ${ex.id})"
-                            inputmode="decimal"
-                            placeholder="?"
-                            style="width: ${widthPx}px;"
-                            class="olm-input shrink-0 px-3 py-2 rounded-xl border-2 border-blue-200 bg-blue-50/40 text-xl sm:text-2xl font-black text-blue-700 text-center placeholder:text-slate-400 ${inputStateClass}">
-                        ${ex.unit ? `<span class="text-lg sm:text-2xl font-black text-slate-700 whitespace-nowrap">${safeHtml(ex.unit)}</span>` : ''}
+            const widthPx = Math.min(240, Math.max(115, String(rec.raw || '').length * 15 + 42));
+            const isLongPrompt = String(ex.prompt || '').length > 26;
+
+            if (isLongPrompt) {
+                bodyHtml = `
+                    <div class="space-y-3.5">
+                        <p class="text-base sm:text-xl font-black text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <span class="text-sm sm:text-base font-black text-slate-600">Kết quả:</span>
+                                <input type="text"
+                                    id="input-ex-${ex.id}"
+                                    data-ex-id="${ex.id}"
+                                    value="${safeHtml(rec.raw || '')}"
+                                    oninput="window.ontapAutoResizeInput(this)"
+                                    onkeydown="window.ontapInputKeydown(event, ${ex.id})"
+                                    inputmode="decimal"
+                                    placeholder="?"
+                                    style="width: ${widthPx}px;"
+                                    class="olm-input shrink-0 px-3 py-2 rounded-xl border-2 border-blue-200 bg-blue-50/40 text-xl sm:text-2xl font-black text-blue-700 text-center placeholder:text-slate-400 ${inputStateClass}">
+                                ${ex.unit ? `<span class="text-base sm:text-xl font-black text-slate-700">${safeHtml(ex.unit)}</span>` : ''}
+                            </div>
+                            <button type="button" onclick="window.ontapCheckSingle(${ex.id})" title="Kiểm tra Bài ${ex.id}"
+                                class="px-4 sm:px-5 py-2.5 rounded-2xl ${style.btn} text-white font-black text-base sm:text-lg shadow-md transition-all active:scale-95 flex items-center gap-2 shrink-0 ml-auto">
+                                <span>E</span>
+                                <span class="text-xs font-extrabold uppercase tracking-wider">Chấm</span>
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" onclick="window.ontapCheckSingle(${ex.id})" title="Kiểm tra Bài ${ex.id}"
-                        class="px-5 py-2.5 rounded-2xl ${style.btn} text-white font-black text-lg shadow-md transition-all active:scale-95 flex items-center gap-2 shrink-0 ml-auto">
-                        <span>E</span>
-                        <span class="text-xs font-extrabold uppercase tracking-wider">Chấm</span>
-                    </button>
-                </div>
-            `;
+                `;
+            } else {
+                bodyHtml = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                        <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3 overflow-x-auto py-1 max-w-full">
+                            <span class="text-lg sm:text-2xl font-black text-slate-800 whitespace-nowrap">${safeHtml(ex.prompt)}</span>
+                            <input type="text"
+                                id="input-ex-${ex.id}"
+                                data-ex-id="${ex.id}"
+                                value="${safeHtml(rec.raw || '')}"
+                                oninput="window.ontapAutoResizeInput(this)"
+                                onkeydown="window.ontapInputKeydown(event, ${ex.id})"
+                                inputmode="decimal"
+                                placeholder="?"
+                                style="width: ${widthPx}px;"
+                                class="olm-input shrink-0 px-3 py-2 rounded-xl border-2 border-blue-200 bg-blue-50/40 text-xl sm:text-2xl font-black text-blue-700 text-center placeholder:text-slate-400 ${inputStateClass}">
+                            ${ex.unit ? `<span class="text-lg sm:text-2xl font-black text-slate-700 whitespace-nowrap">${safeHtml(ex.unit)}</span>` : ''}
+                        </div>
+                        <button type="button" onclick="window.ontapCheckSingle(${ex.id})" title="Kiểm tra Bài ${ex.id}"
+                            class="px-4 sm:px-5 py-2.5 rounded-2xl ${style.btn} text-white font-black text-base sm:text-lg shadow-md transition-all active:scale-95 flex items-center gap-2 shrink-0 ml-auto">
+                            <span>E</span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider">Chấm</span>
+                        </button>
+                    </div>
+                `;
+            }
         }
 
         return `
@@ -1788,10 +1820,21 @@
         }).join('');
     }
 
+    function syncStickyTabsOffset() {
+        const header = document.querySelector('header');
+        const tabsBar = document.getElementById('part-tabs-bar') || document.getElementById('part-tabs')?.parentElement?.parentElement;
+        if (!header || !tabsBar) return;
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        if (h > 0) {
+            tabsBar.style.top = `${h}px`;
+        }
+    }
+
     function renderSubjectPage() {
         renderSubjectSwitcherBar();
         updateSubjectHeaderAndTabs();
         renderActiveSubjectPart();
+        syncStickyTabsOffset();
     }
 
     // =========================================================================
@@ -2112,12 +2155,25 @@
 
         updateAuthUi();
         renderSubjectPage();
+        syncStickyTabsOffset();
+
+        if (typeof ResizeObserver === 'function') {
+            const headerEl = document.querySelector('header');
+            if (headerEl) {
+                new ResizeObserver(syncStickyTabsOffset).observe(headerEl);
+            }
+        }
+        window.addEventListener('resize', syncStickyTabsOffset);
 
         if (timerInterval) clearInterval(timerInterval);
         timerInterval = setInterval(() => {
             state.elapsedSeconds += 1;
+            const formatted = formatSeconds(state.elapsedSeconds);
             const tEl = document.getElementById('header-timer');
-            if (tEl) tEl.textContent = formatSeconds(state.elapsedSeconds);
+            if (tEl) tEl.textContent = formatted;
+            document.querySelectorAll('.ontap-timer-display').forEach((el) => {
+                el.textContent = formatted;
+            });
         }, 1000);
 
         if (window.db) subscribeLeaderboardData();
