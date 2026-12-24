@@ -71,6 +71,19 @@
                     variablePoints: true,
                     totalCount: 10,
                     partsCount: 2
+                },
+                {
+                    examId: 'de4',
+                    number: 4,
+                    title: 'Đề 4',
+                    shortTitle: 'Đề 4',
+                    subtitle: 'Đề kiểm tra cuối HK1 Sở GD&ĐT TP. Hồ Chí Minh (2026 – 2027): Trắc nghiệm (30đ) & Tự luận (70đ)',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/toan-de4.js',
+                    variablePoints: true,
+                    totalCount: 10,
+                    partsCount: 2
                 }
             ]
         },
@@ -122,6 +135,19 @@
                     scriptSrc: './js/ontaphk1/data/tiengviet-de3.js',
                     variablePoints: true,
                     totalCount: 12,
+                    partsCount: 3
+                },
+                {
+                    examId: 'de4',
+                    number: 4,
+                    title: 'Đề 4',
+                    shortTitle: 'Đề 4',
+                    subtitle: 'Đề kiểm tra cuối HK1 Sở GD&ĐT TP. Hồ Chí Minh (2026 – 2027): Thơ "Khúc ca rừng xanh", LTVC & Luyện viết',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/tiengviet-de4.js',
+                    variablePoints: true,
+                    totalCount: 13,
                     partsCount: 3
                 }
             ]
@@ -175,6 +201,19 @@
                     variablePoints: true,
                     totalCount: 12,
                     partsCount: 2
+                },
+                {
+                    examId: 'de4',
+                    number: 4,
+                    title: 'Đề 4',
+                    shortTitle: 'Đề 4',
+                    subtitle: 'Đề kiểm tra cuối HK1 Khoa học 5 Kết nối tri thức (2026 – 2027): Trắc nghiệm (70đ) & Tự luận (30đ)',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/khoahoc-de4.js',
+                    variablePoints: true,
+                    totalCount: 16,
+                    partsCount: 2
                 }
             ]
         },
@@ -227,6 +266,19 @@
                     variablePoints: true,
                     totalCount: 12,
                     partsCount: 2
+                },
+                {
+                    examId: 'de4',
+                    number: 4,
+                    title: 'Đề 4',
+                    shortTitle: 'Đề 4',
+                    subtitle: 'Đề kiểm tra cuối HK1 Lịch sử & Địa lí 5 Kết nối tri thức (2026 – 2027): Trắc nghiệm, Đúng/Sai & Tự luận',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/lichsudiali-de4.js',
+                    variablePoints: true,
+                    totalCount: 15,
+                    partsCount: 3
                 }
             ]
         },
@@ -279,6 +331,19 @@
                     variablePoints: true,
                     totalCount: 12,
                     partsCount: 2
+                },
+                {
+                    examId: 'de4',
+                    number: 4,
+                    title: 'Đề 4',
+                    shortTitle: 'Đề 4',
+                    subtitle: 'Đề kiểm tra cuối HK1 Công nghệ 5 Kết nối tri thức (2026 – 2027): Trắc nghiệm (70đ) & Tự luận (30đ)',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/congnghe-de4.js',
+                    variablePoints: true,
+                    totalCount: 10,
+                    partsCount: 2
                 }
             ]
         },
@@ -330,6 +395,58 @@
                     scriptSrc: './js/ontaphk1/data/tienganh-de3.js',
                     variablePoints: true,
                     totalCount: 12,
+                    partsCount: 2
+                },
+                {
+                    examId: 'de4',
+                    number: 4,
+                    title: 'Đề 4',
+                    shortTitle: 'Đề 4',
+                    subtitle: 'Đề kiểm tra cuối HK1 Tiếng Anh 5 Global Success (2026 – 2027): Word Stress, Listening (Audio), Reading & Writing',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/tienganh-de4.js',
+                    variablePoints: true,
+                    totalCount: 12,
+                    partsCount: 4
+                }
+            ]
+        },
+        {
+            id: 'tinhoc',
+            name: 'Tin học',
+            shortName: 'Tin học',
+            icon: '💻',
+            href: 'ontap-tinhoc.html',
+            color: 'blue',
+            totalCount: 10,
+            pointsPerEx: 10,
+            partsCount: 2,
+            desc: 'Vai trò máy tính, Tìm kiếm thông tin, Cây thư mục, Bản quyền thông tin, Soạn thảo Word & Đồ hoạ Paint (Ma trận 100đ).',
+            exams: [
+                {
+                    examId: 'de1',
+                    number: 1,
+                    title: 'Đề 1',
+                    shortTitle: 'Đề 1',
+                    subtitle: 'Đề kiểm tra cuối HK1 Tin học 5 Kết nối tri thức (2026 – 2027, Đề 1): Trắc nghiệm (40đ) & Thực hành (60đ)',
+                    status: 'ready',
+                    source: 'inline',
+                    variablePoints: true,
+                    totalCount: 10,
+                    partsCount: 2
+                },
+                {
+                    examId: 'de2',
+                    number: 2,
+                    title: 'Đề 2',
+                    shortTitle: 'Đề 2',
+                    subtitle: 'Đề kiểm tra cuối HK1 Tin học 5 Kết nối tri thức (2026 – 2027, Đề 2): Trắc nghiệm (40đ) & Thực hành (60đ)',
+                    status: 'ready',
+                    source: 'script',
+                    scriptSrc: './js/ontaphk1/data/tinhoc-de2.js',
+                    variablePoints: true,
+                    totalCount: 10,
                     partsCount: 2
                 }
             ]
@@ -414,7 +531,7 @@
         const promise = new Promise((resolve, reject) => {
             const script = document.createElement('script');
             const sep = scriptSrc.includes('?') ? '&' : '?';
-            script.src = `${scriptSrc}${sep}v=2.2`;
+            script.src = `${scriptSrc}${sep}v=2.6`;
             script.async = true;
 
             script.onload = () => {

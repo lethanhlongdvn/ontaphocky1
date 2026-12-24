@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <title>Ôn tập Tin học 5 Học kì 1 — EduRobot</title>
+    <meta name="description" content="Ôn tập Tin học lớp 5 Học kì 1 Kết nối tri thức gồm Trắc nghiệm (40 điểm) và Thực hành (60 điểm): Vai trò máy tính, Tìm kiếm thông tin, Cây thư mục, Bản quyền thông tin, Soạn thảo Word & Đồ hoạ Paint.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Be Vietnam Pro', 'sans-serif'] } } } };</script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="./js/core/firebase-config.js?v=2.8"></script>
+    <script src="./js/core/firebase-logic.js?v=2.9"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js" defer></script>
+    <script src="./js/ontaphk1/exam-catalog.js?v=2.6"></script>
+    <script src="./js/ontaphk1-core.js?v=2.6"></script>
+    <style>
+        * { font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; }
+        body { background-color: #f8fafc; background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%); color: #0f172a; min-height: 100vh; }
+        .olm-input { min-width: 140px; width: 180px; max-width: 320px; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, width 0.12s; }
+        .olm-input:focus { border-color: #2563eb; background-color: #ffffff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); outline: none; }
+        .olm-input.is-correct { border-color: #10b981; background-color: #ecfdf5; color: #047857; }
+        .olm-input.is-wrong { border-color: #f43f5e; background-color: #fff1f2; color: #be123c; }
+        .tab-scroll::-webkit-scrollbar { height: 6px; }
+        .tab-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-pop { animation: popIn 0.22s ease-out forwards; }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-3 flex flex-nowrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <a href="ontaphocky1.html" title="Về Trang chủ Ôn tập HK1"
+                    class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 font-black text-xs flex items-center gap-1 shrink-0 transition-colors">
+                    <span>←</span><span class="hidden sm:inline">7 Môn</span>
+                </a>
+                <h1 class="text-sm sm:text-xl font-black text-slate-900 truncate"><span class="sm:hidden">💻 Tin học</span><span class="hidden sm:inline">💻 Tin học — Ôn tập HK1</span></h1>
+                <span id="header-exam-badge" class="hidden md:inline-flex px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase shrink-0 bg-blue-50 text-blue-700 border-blue-200">Đề 1 • 10 câu • 100đ</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 border rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 bg-blue-50 text-blue-700 border-blue-200">
+                    <span id="header-score" class="text-xs sm:text-base font-black text-blue-700">0/100</span>
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <span id="header-correct" class="hidden sm:inline text-xs sm:text-sm font-extrabold text-emerald-700">0/10 câu</span>
+                </div>
+                <div class="hidden md:flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700">
+                    <span class="text-sm">⏱️</span>
+                    <span id="header-timer" class="text-xs sm:text-sm font-black tabular-nums">00:00</span>
+                </div>
+                <span id="sync-status-pill" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                    <span class="w-2 h-2 rounded-full bg-slate-400"></span> Chế độ khách
+                </span>
+                <div id="auth-logged-out">
+                    <button type="button" onclick="window.ontapOpenLoginModal()"
+                        class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] sm:text-sm shadow-md shadow-blue-200 transition-all active:scale-95 whitespace-nowrap">
+                        Đăng nhập
+                    </button>
+                </div>
+                <div id="auth-logged-in" class="hidden items-center gap-1.5 sm:gap-2">
+                    <div id="user-badge-box" class="flex items-center gap-1.5 sm:gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl">
+                        <span id="user-badge-icon" class="text-sm">🎒</span>
+                        <div class="leading-tight max-w-[85px] sm:max-w-[180px]">
+                            <div id="user-badge-name" class="text-[11px] sm:text-xs font-black truncate">Học sinh</div>
+                            <div id="user-badge-meta" class="text-[9px] sm:text-[10px] font-bold text-emerald-700 truncate">Lớp 5/1</div>
+                        </div>
+                        <button type="button" onclick="window.ontapOpenClassPicker()" id="btn-change-class-inline" class="hidden px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-black">Lớp</button>
+                    </div>
+                    <button type="button" onclick="window.ontapLogout()" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 border border-slate-200 font-bold text-[11px] sm:text-xs whitespace-nowrap">Đổi TK</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thanh chuyển nhanh giữa 7 môn -->
+    <div class="bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto tab-scroll" id="subject-switcher-bar"></div>
+    </div>
+
+    <!-- Thanh chuyển bộ đề (Đề 1, Đề 2...) -->
+    <div id="exam-switcher-bar" class="bg-white border-b border-slate-200"></div>
+
+    <div id="guest-banner" class="bg-amber-50 border-b border-amber-200 px-4 py-2">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-amber-900 font-semibold">
+                <span>💡</span>
+                <span>Em đang làm ở chế độ <strong>Khách</strong>. <button type="button" onclick="window.ontapOpenLoginModal()" class="underline font-black text-blue-700">Đăng nhập tài khoản EduRobot</button> để lưu điểm và xếp hạng theo lớp!</span>
+            </div>
+            <a href="ontaphocky1.html" class="text-xs font-bold text-blue-700 hover:underline">← Trang chủ 7 môn</a>
+        </div>
+    </div>
+
+    <div id="part-tabs-bar" class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-[54px] sm:top-[64px] z-30">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+            <div id="part-tabs" class="tab-scroll flex items-center gap-2 overflow-x-auto pb-1"></div>
+        </div>
+    </div>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-6 py-6">
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+                <div class="flex items-center gap-2">
+                    <span id="progress-subject-title" class="text-sm font-black text-slate-800 uppercase tracking-wide">Tiến độ môn Tin học — Đề 1</span>
+                    <span id="overall-rank-tag" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-100 text-slate-600">Chưa làm bài</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-slate-600">
+                    <span>Đã làm: <strong id="progress-attempted" class="text-slate-900">0/10</strong></span>
+                    <span>Đúng: <strong id="progress-correct" class="text-emerald-600">0/10</strong></span>
+                    <span class="md:hidden inline-flex items-center gap-1 text-slate-700">⏱️ <strong class="ontap-timer-display tabular-nums">00:00</strong></span>
+                    <span>Kỷ lục: <strong id="progress-best" class="text-blue-600">0/100</strong></span>
+                </div>
+            </div>
+            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+        </section>
+
+        <div id="part-container" class="space-y-5"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 mt-10">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
+            <p>© 2026 EduRobot — Ôn tập Tin học 5 Học kì 1</p>
+            <p id="footer-exam-meta">Phát triển bởi <strong class="text-blue-600">LÊ THÀNH LONG</strong> • Đề 1 (10 câu • Thang 100 điểm = 10,0đ)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const TINHOC_CONFIG = {
+                subjectId: 'tinhoc',
+                exams: [
+                    {
+                        examId: 'de1',
+                        title: 'Đề 1',
+                        shortTitle: 'Đề 1',
+                        subtitle: 'Đề kiểm tra cuối HK1 Tin học 5 Kết nối tri thức (2026 – 2027, Đề 1): Trắc nghiệm (40đ) & Thực hành (60đ)',
+                        variablePoints: true,
+                        parts: [
+                            {
+                                id: 1,
+                                shortTitle: 'Phần I: Trắc nghiệm (40đ)',
+                                title: 'I. TRẮC NGHIỆM (40 điểm)',
+                                subtitle: 'Khoanh vào chữ cái đặt trước đáp án đúng nhất (8 câu × 5 điểm).',
+                                exercises: [
+                                    {
+                                        id: 1, type: 'mcq', points: 5, level: 'Mức 1', tag: 'Vai trò máy tính',
+                                        prompt: 'Câu 1. (0,5 điểm) Máy tính có thể giúp em thực hiện những công việc nào sau đây?',
+                                        options: [
+                                            { key: 'A', text: 'Học tập và giải trí.' },
+                                            { key: 'B', text: 'Tìm kiếm và trao đổi thông tin.' },
+                                            { key: 'C', text: 'Hợp tác với bạn bè và tạo ra sản phẩm số.' },
+                                            { key: 'D', text: 'Tất cả các công việc trên.' }
+                                        ],
+                                        answer: 'D', displayAnswer: 'D',
+                                        guidance: 'Em hãy đọc kĩ cả 3 ý A, B, C để xem máy tính có hỗ trợ đầy đủ từng công việc đó không.',
+                                        solution: 'Đáp án đúng là D.<br>Máy tính giúp học tập, giải trí, tìm kiếm và trao đổi thông tin, hợp tác với bạn bè và tạo ra sản phẩm số.'
+                                    },
+                                    {
+                                        id: 2, type: 'mcq', points: 5, level: 'Mức 1', tag: 'Trang chủ website',
+                                        prompt: 'Câu 2. (0,5 điểm) Khi truy cập vào một website, trang xuất hiện đầu tiên được gọi là gì?',
+                                        options: [
+                                            { key: 'A', text: 'Trang chủ (Homepage).' },
+                                            { key: 'B', text: 'Trang tin tức.' },
+                                            { key: 'C', text: 'Trang tìm kiếm.' },
+                                            { key: 'D', text: 'Trang liên hệ.' }
+                                        ],
+                                        answer: 'A', displayAnswer: 'A',
+                                        guidance: 'Nhớ lại tên gọi của trang mở đầu khi gõ địa chỉ một website vào trình duyệt.',
+                                        solution: 'Đáp án đúng là A.<br>Trang xuất hiện đầu tiên khi truy cập vào một website gọi là Trang chủ (Homepage).'
+                                    },
+                                    {
+                                        id: 3, type: 'mcq', points: 5, level: 'Mức 2', tag: 'Làm việc nhóm',
+                                        prompt: 'Câu 3. (0,5 điểm) Khi làm việc nhóm để giải quyết một vấn đề, cách làm việc nào sau đây là hợp lý nhất?',
+                                        options: [
+                                            { key: 'A', text: 'Một bạn giỏi nhất lớp làm hết mọi việc cho nhóm.' },
+                                            { key: 'B', text: 'Thảo luận, phân công công việc dựa vào điểm mạnh của mỗi người.' },
+                                            { key: 'C', text: 'Mỗi bạn tự làm một bài trình chiếu riêng rồi chọn bài đẹp nhất.' },
+                                            { key: 'D', text: 'Không cần phân công, ai thích làm phần nào thì làm.' }
+                                        ],
+                                        answer: 'B', displayAnswer: 'B',
+                                        guidance: 'Làm việc nhóm hiệu quả cần sự phối hợp và phát huy thế mạnh của từng thành viên.',
+                                        solution: 'Đáp án đúng là B.<br>Thảo luận và phân công nhiệm vụ dựa vào điểm mạnh của mỗi người giúp nhóm làm việc hiệu quả nhất.'
+                                    },
+                                    {
+                                        id: 4, type: 'mcq', points: 5, level: 'Mức 1', tag: 'Cây thư mục',
+                                        prompt: 'Câu 4. (0,5 điểm) Sắp xếp các thư mục và tệp theo cấu trúc cây hợp lý mang lại lợi ích gì?',
+                                        options: [
+                                            { key: 'A', text: 'Giúp tìm kiếm thông tin một cách dễ dàng và tiết kiệm thời gian.' },
+                                            { key: 'B', text: 'Giúp máy tính tăng tốc độ truy cập Internet.' },
+                                            { key: 'C', text: 'Tự động sửa lỗi chính tả trong văn bản.' },
+                                            { key: 'D', text: 'Giúp màn hình máy tính hiển thị đẹp hơn.' }
+                                        ],
+                                        answer: 'A', displayAnswer: 'A',
+                                        guidance: 'Hãy liên tưởng tới việc sắp xếp sách vở ngăn nắp trong cặp hay trên giá sách.',
+                                        solution: 'Đáp án đúng là A.<br>Cấu trúc cây thư mục hợp lý giúp quản lý và tìm kiếm tệp, thông tin dễ dàng, nhanh chóng.'
+                                    },
+                                    {
+                                        id: 5, type: 'mcq', points: 5, level: 'Mức 2', tag: 'Bản quyền thông tin',
+                                        prompt: 'Câu 5. (0,5 điểm) Hành vi nào dưới đây thể hiện sự tôn trọng bản quyền nội dung thông tin?',
+                                        options: [
+                                            { key: 'A', text: 'Sao chép bài viết của bạn khác rồi ghi tên mình làm tác giả.' },
+                                            { key: 'B', text: 'Trích dẫn thông tin từ website và ghi rõ tên tác giả hoặc nguồn trích dẫn.' },
+                                            { key: 'C', text: 'Tự ý mở xem nhật ký hoặc tin nhắn riêng tư của bạn.' },
+                                            { key: 'D', text: 'Chia sẻ ảnh cá nhân của người khác lên mạng khi chưa được phép.' }
+                                        ],
+                                        answer: 'B', displayAnswer: 'B',
+                                        guidance: 'Chọn hành vi trung thực, ghi nhận công sức của tác giả khi sử dụng lại thông tin.',
+                                        solution: 'Đáp án đúng là B.<br>Khi trích dẫn thông tin từ nguồn khác, việc ghi rõ tên tác giả hoặc nguồn trích dẫn thể hiện sự tôn trọng bản quyền.'
+                                    },
+                                    {
+                                        id: 6, type: 'mcq', points: 5, level: 'Mức 1', tag: 'Định dạng kí tự Word',
+                                        prompt: 'Câu 6. (0,5 điểm) Định dạng kí tự (phông chữ, cỡ chữ, màu chữ) trong phần mềm Microsoft Word thuộc dải lệnh nào?',
+                                        options: [
+                                            { key: 'A', text: 'Clipboard.' },
+                                            { key: 'B', text: 'Font (trong thẻ Home).' },
+                                            { key: 'C', text: 'Paragraph.' },
+                                            { key: 'D', text: 'Styles.' }
+                                        ],
+                                        answer: 'B', displayAnswer: 'B',
+                                        guidance: 'Nhóm lệnh chứa các nút chọn phông chữ, cỡ chữ, in đậm, in nghiêng và màu chữ nằm trong thẻ Home.',
+                                        solution: 'Đáp án đúng là B.<br>Định dạng kí tự thuộc nhóm lệnh Font trong thẻ Home.'
+                                    },
+                                    {
+                                        id: 7, type: 'mcq', points: 5, level: 'Mức 2', tag: 'Tổ hợp phím tắt Word',
+                                        prompt: 'Câu 7. (0,5 điểm) Để di chuyển một đoạn văn bản đã chọn sang vị trí mới, em sử dụng kết hợp các tổ hợp phím nào?',
+                                        options: [
+                                            { key: 'A', text: 'Ctrl + C và Ctrl + V.' },
+                                            { key: 'B', text: 'Ctrl + X và Ctrl + V.' },
+                                            { key: 'C', text: 'Ctrl + Z và Ctrl + Y.' },
+                                            { key: 'D', text: 'Ctrl + A và Ctrl + S.' }
+                                        ],
+                                        answer: 'B', displayAnswer: 'B',
+                                        guidance: 'Phân biệt giữa sao chép (giữ nguyên ở chỗ cũ) và di chuyển (cắt khỏi chỗ cũ rồi dán sang chỗ mới).',
+                                        solution: 'Đáp án đúng là B.<br>Ctrl + X (Cắt) và Ctrl + V (Dán) dùng để di chuyển đoạn văn bản sang vị trí mới.'
+                                    },
+                                    {
+                                        id: 8, type: 'mcq', points: 5, level: 'Mức 1', tag: 'Đồ hoạ Paint',
+                                        prompt: 'Câu 8. (0,5 điểm) Trong phần mềm đồ hoạ Microsoft Paint, nhóm công cụ nào dùng để vẽ các hình cơ bản như hình chữ nhật, hình tròn, đường thẳng?',
+                                        options: [
+                                            { key: 'A', text: 'Nhóm công cụ Shapes (Rectangle, Oval, Line,...).' },
+                                            { key: 'B', text: 'Công cụ viết chữ Text (A).' },
+                                            { key: 'C', text: 'Công cụ tô màu Fill with color.' },
+                                            { key: 'D', text: 'Công cụ tẩy Eraser.' }
+                                        ],
+                                        answer: 'A', displayAnswer: 'A',
+                                        guidance: 'Từ tiếng Anh nào có nghĩa là “các hình dạng” trong thanh công cụ Paint?',
+                                        solution: 'Đáp án đúng là A.<br>Nhóm công cụ Shapes chứa các hình mẫu cơ bản như Rectangle, Oval, Line,...'
+                                    }
+                                ]
+                            },
+                            {
+                                id: 2,
+                                shortTitle: 'Phần II: Thực hành (60đ)',
+                                title: 'II. THỰC HÀNH (60 điểm)',
+                                subtitle: 'Hoàn thành cấu trúc cây thư mục và quy trình soạn thảo, định dạng, lưu tệp văn bản Word.',
+                                exercises: [
+                                    {
+                                        id: 9, type: 'fill_blanks', layoutMode: 'list', points: 10, level: 'Mức 2', tag: 'Tạo cây thư mục',
+                                        passage: 'D:\\HOC TAP LOP 5\\[Tên của em Lop 5A]\n├── Soan thao\n└── Do hoa\n(Ví dụ: D:\\HOC TAP LOP 5\\Nguyen Van An Lop 5A\\Soan thao)',
+                                        prompt: 'Câu 9. (1,0 điểm) Trên ổ đĩa D: của máy tính, em hãy tạo cây thư mục theo đúng cấu trúc mẫu và điền thông tin kiểm tra thao tác dưới đây:',
+                                        items: [
+                                            { label: 'Đường dẫn thư mục gốc lớp 5 trên ổ đĩa D:', blank: 0, fullWidth: true },
+                                            { label: 'Tên 2 thư mục con bên trong thư mục tên em (ngăn cách bởi dấu phẩy):', blank: 1, fullWidth: true }
+                                        ],
+                                        blanks: [
+                                            { placeholder: 'Nhập đường dẫn trên ổ đĩa D:...', answer: 'D:\\HOC TAP LOP 5', accepted: ['D:\\HOC TAP LOP 5', 'D:/HOC TAP LOP 5', 'HOC TAP LOP 5'] },
+                                            { placeholder: 'Nhập tên 2 thư mục con...', answer: 'Soan thao, Do hoa', accepted: ['Soan thao, Do hoa', 'Soan thao va Do hoa', 'Soan thao và Do hoa', 'Do hoa, Soan thao'] }
+                                        ],
+                                        displayAnswer: 'D:\\HOC TAP LOP 5 | Soan thao, Do hoa',
+                                        guidance: 'Quan sát thật kĩ sơ đồ cây thư mục ngay phía trên: dòng đầu là thư mục gốc trên ổ D:, hai nhánh con ở phía dưới là tên 2 thư mục cần tạo.',
+                                        solution: 'Đường dẫn thư mục gốc: D:\\HOC TAP LOP 5.<br>Hai thư mục con bên trong thư mục tên em: Soan thao, Do hoa.'
+                                    },
+                                    {
+                                        id: 10, type: 'fill_blanks', layoutMode: 'list', points: 50, level: 'Mức 3', tag: 'Soạn thảo văn bản Word',
+                                        passage: 'TÔN TRỌNG BẢN QUYỀN THÔNG TIN\nKhi sử dụng nội dung thông tin, bài viết hoặc hình ảnh của người khác, chúng ta cần được sự cho phép của tác giả và ghi rõ nguồn trích dẫn. Tôn trọng bản quyền nội dung thông tin là thể hiện nét đẹp văn hoá, tính trung thực và ý thức chấp hành pháp luật khi hoạt động trong môi trường số.\nMỗi sản phẩm số do con người tạo ra đều chứa đựng công sức và trí tuệ. Việc sử dụng thông tin an toàn, có trách nhiệm giúp xây dựng một cộng đồng mạng lành mạnh và văn minh.\n(Theo SGK Tin học 5 - Kết nối tri thức với cuộc sống)',
+                                        prompt: 'Câu 10. (5,0 điểm) Khởi động phần mềm soạn thảo văn bản Microsoft Word: a) Soạn thảo và trình bày văn bản theo đúng mẫu trên (3,0 điểm); b) Chèn một hình ảnh minh hoạ phù hợp đặt cạnh đoạn văn bản (1,0 điểm); c) Lưu tệp với tên Ban_quyen_thong_tin.docx vào thư mục Soan thao đã tạo ở Câu 9 (1,0 điểm). Hoàn thành 5 bước thực hành dưới đây:',
+                                        items: [
+                                            { label: 'a1) Gõ chính xác dòng tiêu đề chữ in hoa của văn bản mẫu:', blank: 0, fullWidth: true },
+                                            { label: 'a2) Phím tắt lần lượt để căn giữa tiêu đề và căn đều hai bên đoạn văn (VD: Ctrl + X, Ctrl + Y):', blank: 1, fullWidth: true },
+                                            { label: 'b) Để chèn hình ảnh minh hoạ vào văn bản Word, em chọn dải lệnh (thẻ) nào?', blank: 2, fullWidth: true },
+                                            { label: 'c1) Tên tệp văn bản cần lưu theo đúng yêu cầu:', blank: 3, fullWidth: true },
+                                            { label: 'c2) Tên thư mục dùng để lưu tệp văn bản trên:', blank: 4, fullWidth: true }
+                                        ],
+                                        blanks: [
+                                            { placeholder: 'Nhập dòng tiêu đề in hoa...', answer: 'TÔN TRỌNG BẢN QUYỀN THÔNG TIN', accepted: ['TÔN TRỌNG BẢN QUYỀN THÔNG TIN'] },
+                                            { placeholder: 'Nhập 2 tổ hợp phím tắt...', answer: 'Ctrl + E, Ctrl + J', accepted: ['Ctrl + E, Ctrl + J', 'Ctrl+E, Ctrl+J', 'Căn giữa, Căn đều', 'Center, Justify'] },
+                                            { placeholder: 'Nhập tên thẻ lệnh...', answer: 'Insert', accepted: ['Insert', 'Thẻ Insert', 'Dải lệnh Insert', 'Pictures'] },
+                                            { placeholder: 'Nhập tên tệp .docx...', answer: 'Ban_quyen_thong_tin.docx', accepted: ['Ban_quyen_thong_tin.docx', 'Ban_quyen_thong_tin'] },
+                                            { placeholder: 'Nhập tên thư mục...', answer: 'Soan thao', accepted: ['Soan thao', 'Thư mục Soan thao'] }
+                                        ],
+                                        displayAnswer: 'a1) TÔN TRỌNG BẢN QUYỀN THÔNG TIN | a2) Ctrl + E, Ctrl + J | b) Insert | c1) Ban_quyen_thong_tin.docx | c2) Soan thao',
+                                        guidance: 'Kiểm tra từng yêu cầu trong đề bài: gõ đúng chính tả và dấu dòng tiêu đề, nhớ tổ hợp phím căn giữa/căn đều, tên thẻ dùng để chèn ảnh, tên tệp và thư mục lưu.',
+                                        solution: 'a1) Tiêu đề: TÔN TRỌNG BẢN QUYỀN THÔNG TIN.<br>a2) Căn giữa tiêu đề: Ctrl + E; căn đều hai bên đoạn văn: Ctrl + J.<br>b) Chọn thẻ Insert → Pictures để chèn hình ảnh minh hoạ.<br>c1) Tên tệp: Ban_quyen_thong_tin.docx.<br>c2) Thư mục lưu: Soan thao.'
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            };
+
+            if (typeof window.initOntapSubject === 'function') {
+                window.initOntapSubject(TINHOC_CONFIG);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,6 +1,6 @@
 /**
- * EduRobot - Ôn tập Học kì 1 Lớp 5 (6 Môn • Nhiều bộ đề) Core Engine
- * Dùng chung cho Trang chủ (ontaphocky1.html) và 6 trang con (ontap-*.html).
+ * EduRobot - Ôn tập Học kì 1 Lớp 5 (7 Môn • Nhiều bộ đề) Core Engine
+ * Dùng chung cho Trang chủ (ontaphocky1.html) và 7 trang con (ontap-*.html).
  */
 (function () {
     'use strict';
@@ -122,6 +122,21 @@
             desc: 'Units 1–10 Global Success: Từ vựng, Ngữ pháp, Hội thoại & Thì quá khứ đơn (25 bài × 4đ).',
             exams: [
                 { examId: 'de1', number: 1, title: 'Đề 1', shortTitle: 'Đề 1', subtitle: 'Units 1–10 Global Success: Từ vựng, Ngữ pháp, Hội thoại & Thì quá khứ đơn', status: 'ready', source: 'inline', totalCount: 25, pointsPerEx: 4, partsCount: 5 }
+            ]
+        },
+        {
+            id: 'tinhoc',
+            name: 'Tin học',
+            shortName: 'Tin học',
+            icon: '💻',
+            href: 'ontap-tinhoc.html',
+            color: 'blue',
+            totalCount: 10,
+            pointsPerEx: 10,
+            partsCount: 2,
+            desc: 'Vai trò máy tính, Tìm kiếm thông tin, Cây thư mục, Bản quyền thông tin, Soạn thảo Word & Đồ hoạ Paint (Ma trận 100đ).',
+            exams: [
+                { examId: 'de1', number: 1, title: 'Đề 1', shortTitle: 'Đề 1', subtitle: 'Đề kiểm tra cuối HK1 Tin học 5 Kết nối tri thức (2026 – 2027, Đề 1): Trắc nghiệm (40đ) & Thực hành (60đ)', status: 'ready', source: 'inline', variablePoints: true, totalCount: 10, partsCount: 2 }
             ]
         }
     ];
@@ -840,7 +855,7 @@
                     <div class="text-center mb-6">
                         <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-black text-2xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-200">E</div>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900">Đăng nhập EduRobot</h2>
-                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Sử dụng tài khoản EduRobot để lưu điểm 6 môn và xếp hạng theo lớp</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Sử dụng tài khoản EduRobot để lưu điểm 7 môn và xếp hạng theo lớp</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl mb-5">
@@ -1326,12 +1341,12 @@
             `;
         }).join('');
 
-        const maxTotalScore = Math.max(600, totalReadyExams * 100);
+        const maxTotalScore = Math.max(700, totalReadyExams * 100);
         const avg100 = Math.round(totalScoreAll / Math.max(1, totalReadyExams));
         const overallRank = getRankClassification(totalScoreAll, maxTotalScore);
 
         root.innerHTML = `
-            <!-- HERO TỔNG QUAN 6 MÔN -->
+            <!-- HERO TỔNG QUAN 7 MÔN -->
             <section class="bg-gradient-to-r from-blue-600 to-sky-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-blue-200/70 mb-7">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                     <div class="max-w-2xl">
@@ -1339,7 +1354,7 @@
                             <span>🎓</span>
                             <span>Lớp 5 • Kết nối tri thức &amp; Global Success</span>
                         </div>
-                        <h2 class="text-2xl sm:text-4xl font-black leading-tight">Cổng Ôn tập Học kì 1 — 6 Môn học</h2>
+                        <h2 class="text-2xl sm:text-4xl font-black leading-tight">Cổng Ôn tập Học kì 1 — 7 Môn học</h2>
                         <p class="text-sm sm:text-base text-blue-50 font-medium mt-2">
                             Mỗi môn được tổ chức thành nhiều bộ đề luyện tập (Đề 1, Đề 2...), chấm điểm tự động thang 100 điểm/đề, lưu tiến độ bằng tài khoản EduRobot và xếp hạng theo lớp.
                         </p>
@@ -1362,7 +1377,7 @@
                 </div>
             </section>
 
-            <!-- LƯỚI 6 MÔN HỌC -->
+            <!-- LƯỚI 7 MÔN HỌC -->
             <section class="mb-8">
                 <div class="flex items-center justify-between gap-3 mb-4">
                     <div>
@@ -1419,7 +1434,7 @@
         }
 
         // Trường hợp tổng hợp: theo tất cả đề hoặc tất cả môn
-        let maxScore = 600;
+        let maxScore = 700;
         let totalQuestionsMax = 170;
         if (subFilter !== 'ALL') {
             const readyList = getReadyExams(subFilter);
@@ -1437,7 +1452,7 @@
                 mScore += readyList.length * 100;
                 readyList.forEach((ex) => { mQ += Number(ex.totalCount || s.totalCount || 25); });
             });
-            maxScore = Math.max(600, mScore);
+            maxScore = Math.max(700, mScore);
             totalQuestionsMax = mQ || 170;
         }
 
@@ -1542,11 +1557,11 @@
         }
 
         const totalAllMax = readyExamIds.length === 1
-            ? 600
+            ? 700
             : SUBJECTS.reduce((acc, s) => acc + (examFilter === 'ALL' ? getReadyExams(s.id).length : (getExamMeta(s.id, examFilter)?.status === 'ready' ? 1 : 0)) * 100, 0);
 
         const subjectTabsHtml = [
-            { id: 'ALL', label: `🏆 Tổng 6 môn (/${totalAllMax})` },
+            { id: 'ALL', label: `🏆 Tổng 7 môn (/${totalAllMax})` },
             ...SUBJECTS.map((s) => ({ id: s.id, label: `${s.icon} ${s.shortName}` }))
         ].map((item) => {
             const active = subFilter === item.id;
@@ -1630,7 +1645,7 @@
                         <span>🏆</span>
                         <span>Bảng xếp hạng ôn tập theo lớp</span>
                     </h3>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Theo dõi thứ hạng theo bộ đề, tổng hợp 6 môn hoặc lọc riêng từng môn</p>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Theo dõi thứ hạng theo bộ đề, tổng hợp 7 môn hoặc lọc riêng từng môn</p>
                 </div>
                 ${isTeacher ? `
                     <button type="button" onclick="window.ontapExportExcel()"
@@ -1845,12 +1860,16 @@
             const hintHeading = earned > 0
                 ? `Em đạt ${earned}/${ptsPerEx} điểm! Xem gợi ý để hoàn thiện trọn điểm nhé:`
                 : 'Gợi ý cách làm (em hãy sửa lại đáp án rồi bấm E nhé):';
+            const noteBlock = rec.feedbackNote
+                ? `<div class="text-sm font-bold text-rose-800 mb-1.5 leading-relaxed">${rec.feedbackNote}</div>`
+                : '';
             feedbackHtml = `
                 <div class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 animate-pop">
                     <div class="flex items-center gap-2 font-black text-sm text-amber-800 mb-1.5">
                         <span>💡</span>
                         <span>${hintHeading}</span>
                     </div>
+                    ${noteBlock}
                     <div class="text-sm font-medium leading-relaxed text-amber-950">${ex.guidance}</div>
                 </div>
             `;
@@ -1858,6 +1877,12 @@
 
         const tagBlock = ex.tag ? `<div class="inline-block px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold uppercase tracking-wide">${safeHtml(ex.tag)}</div>` : '';
         const passageBlock = ex.passage ? `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-700 font-medium leading-relaxed whitespace-pre-line">${safeHtml(ex.passage)}</div>` : '';
+        const audioBlock = ex.audioSrc
+            ? `<div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 flex flex-wrap items-center gap-3"><span class="text-xs font-black uppercase text-sky-800 shrink-0">🎧 ${safeHtml(ex.audioLabel || 'Bài nghe:')}</span><audio controls preload="metadata" src="${safeHtml(ex.audioSrc)}" class="h-10 flex-1 min-w-[200px] max-w-full"></audio></div>`
+            : '';
+        const imageBlock = ex.imageSrc
+            ? `<div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-3 sm:p-4 flex justify-center"><img src="${safeHtml(ex.imageSrc)}" alt="${safeHtml(ex.imageAlt || 'Hình minh họa')}" loading="lazy" class="max-h-80 w-auto max-w-full rounded-xl object-contain"></div>`
+            : '';
         const svgBlock = ex.svg ? `<div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 flex justify-center">${ex.svg}</div>` : '';
         const tableBlock = ex.tableHtml ? `<div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">${ex.tableHtml}</div>` : '';
         const checkBtnBlock = (label = 'Chấm bài') => `
@@ -1904,6 +1929,8 @@
                     ${tagBlock}
                     ${passageBlock}
                     <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
                     ${svgBlock}
                     ${tableBlock}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
@@ -1953,6 +1980,8 @@
                     ${tagBlock}
                     ${passageBlock}
                     <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
                     ${svgBlock}
                     ${tableBlock}
                     <div class="space-y-2.5">${itemsHtml}</div>
@@ -2011,6 +2040,10 @@
                     ${tagBlock}
                     ${passageBlock}
                     <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
+                    ${svgBlock}
+                    ${tableBlock}
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="text-xs font-black uppercase tracking-wider text-slate-500">${safeHtml(ex.rightHeader || 'Cột B (Chọn chữ cái tương ứng)')}</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsListHtml}</div>
@@ -2026,10 +2059,11 @@
             const values = Array.isArray(rec.values) ? rec.values : [];
             const blanks = ex.blanks || [];
 
-            const renderBlankInput = (idx, extraClass = '') => {
+            const renderBlankInput = (idx, extraClass = '', isFullWidth = false) => {
                 const b = blanks[idx] || {};
                 const val = values[idx] !== undefined ? values[idx] : '';
                 const inputType = b.inputType || 'text';
+                const full = Boolean(isFullWidth || inputType === 'sentence');
                 let stateCls = 'border-blue-200 bg-blue-50/40 text-blue-800';
                 if (rec.checked) {
                     const ok = isSingleBlankCorrect(b, val);
@@ -2038,6 +2072,10 @@
                         : 'border-rose-500 bg-rose-50 text-rose-800 is-wrong';
                 }
                 const widthPx = Math.min(260, Math.max(105, String(val || '').length * 13 + 36));
+                const sizeAttr = full ? 'data-full-width="1"' : `style="width: ${widthPx}px;"`;
+                const layoutCls = full
+                    ? 'w-full text-left font-semibold px-3.5 py-2.5'
+                    : 'px-3 py-1.5 font-black text-center';
                 return `<input type="text"
                     id="input-ex-${ex.id}-blank-${idx}"
                     data-ex-id="${ex.id}"
@@ -2048,8 +2086,8 @@
                     onkeydown="window.ontapInputKeydown(event, ${ex.id})"
                     inputmode="${inputType === 'number' ? 'decimal' : 'text'}"
                     placeholder="${safeHtml(b.placeholder || '...')}"
-                    style="width: ${widthPx}px;"
-                    class="px-3 py-1.5 rounded-xl border-2 text-sm sm:text-base font-black text-center outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all ${stateCls} ${extraClass}">`;
+                    ${sizeAttr}
+                    class="rounded-xl border-2 text-sm sm:text-base outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all ${layoutCls} ${stateCls} ${extraClass}">`;
             };
 
             const wordBankHtml = Array.isArray(ex.wordBank) && ex.wordBank.length > 0
@@ -2078,15 +2116,27 @@
                 `).join('');
                 blanksBodyHtml = `<div class="flex flex-wrap items-center justify-center gap-2.5 p-3 sm:p-4 rounded-2xl bg-slate-50/80 border border-slate-200">${stepsHtml}</div>`;
             } else if (mode === 'list') {
-                const listItems = (ex.items || blanks.map((_, idx) => ({ label: `Ý ${idx + 1}:`, blank: idx }))).map((it) => `
-                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-                        <span class="text-sm sm:text-base font-extrabold text-slate-800">${safeHtml(it.label)}</span>
-                        <div class="flex items-center gap-2">
-                            ${renderBlankInput(it.blank)}
-                            ${it.unit ? `<span class="text-sm sm:text-base font-black text-slate-700">${safeHtml(it.unit)}</span>` : ''}
+                const listItems = (ex.items || blanks.map((_, idx) => ({ label: `Ý ${idx + 1}:`, blank: idx }))).map((it) => {
+                    const bDef = blanks[it.blank] || {};
+                    const isFull = Boolean(it.fullWidth || bDef.inputType === 'sentence');
+                    if (isFull) {
+                        return `
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-stretch gap-2 ${ex.listCols === 2 ? 'sm:col-span-2' : ''}">
+                                <span class="text-sm sm:text-base font-extrabold text-slate-800">${safeHtml(it.label)}</span>
+                                ${renderBlankInput(it.blank, '', true)}
+                            </div>
+                        `;
+                    }
+                    return `
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+                            <span class="text-sm sm:text-base font-extrabold text-slate-800">${safeHtml(it.label)}</span>
+                            <div class="flex items-center gap-2">
+                                ${renderBlankInput(it.blank)}
+                                ${it.unit ? `<span class="text-sm sm:text-base font-black text-slate-700">${safeHtml(it.unit)}</span>` : ''}
+                            </div>
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
                 blanksBodyHtml = `<div class="grid grid-cols-1 ${ex.listCols === 2 ? 'sm:grid-cols-2' : ''} gap-2.5">${listItems}</div>`;
             } else {
                 const segsHtml = (ex.segments || []).map((seg) => {
@@ -2106,6 +2156,8 @@
                     ${tagBlock}
                     ${passageBlock}
                     <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
                     ${svgBlock}
                     ${tableBlock}
                     ${wordBankHtml}
@@ -2158,12 +2210,48 @@
                     ${tagBlock}
                     ${passageBlock}
                     <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
                     ${svgBlock}
                     ${tableBlock}
                     <div class="text-xs font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl inline-block">
                         📌 Có thể chọn nhiều đáp án đúng
                     </div>
                     <div class="space-y-2.5">${optionsHtml}</div>
+                    ${checkBtnBlock('Chấm bài')}
+                </div>
+            `;
+        } else if (qType === 'open_text') {
+            let areaCls = 'border-blue-200 bg-blue-50/30 text-slate-800';
+            if (rec.checked) {
+                if (rec.isCorrect) {
+                    areaCls = 'border-emerald-500 bg-emerald-50/40 text-emerald-950';
+                } else if (earned > 0) {
+                    areaCls = 'border-amber-400 bg-amber-50/40 text-slate-900';
+                } else {
+                    areaCls = 'border-rose-500 bg-rose-50/40 text-rose-950';
+                }
+            }
+            const rows = Number(ex.rows) || 3;
+            bodyHtml = `
+                <div class="space-y-4">
+                    ${tagBlock}
+                    ${passageBlock}
+                    <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
+                    ${svgBlock}
+                    ${tableBlock}
+                    <div class="space-y-2">
+                        <textarea
+                            id="input-ex-${ex.id}"
+                            data-ex-id="${ex.id}"
+                            rows="${rows}"
+                            oninput="window.ontapOpenTextInput(this, ${ex.id})"
+                            placeholder="${safeHtml(ex.placeholder || 'Nhập câu trả lời hoàn chỉnh của em vào đây...')}"
+                            class="w-full rounded-2xl border-2 p-3.5 sm:p-4 text-sm sm:text-base font-semibold leading-relaxed outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all resize-y ${areaCls}">${safeHtml(rec.raw || '')}</textarea>
+                        <div class="text-xs font-semibold text-slate-500">✍️ Em hãy viết thành câu hoàn chỉnh, đúng ngữ pháp rồi bấm nút E Chấm bài.</div>
+                    </div>
                     ${checkBtnBlock('Chấm bài')}
                 </div>
             `;
@@ -2178,6 +2266,8 @@
                     ${tagBlock}
                     ${passageBlock}
                     <p class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                    ${audioBlock}
+                    ${imageBlock}
                     ${svgBlock}
                     ${tableBlock}
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100">
@@ -2213,6 +2303,8 @@
                 bodyHtml = `
                     <div class="space-y-3.5">
                         <p class="text-base sm:text-xl font-black text-slate-800 leading-relaxed">${safeHtml(ex.prompt)}</p>
+                        ${audioBlock}
+                        ${imageBlock}
                         ${svgBlock}
                         ${tableBlock}
                         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
@@ -2241,6 +2333,8 @@
             } else {
                 bodyHtml = `
                     <div class="space-y-3">
+                        ${audioBlock}
+                        ${imageBlock}
                         ${svgBlock}
                         ${tableBlock}
                         <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
@@ -2653,7 +2747,7 @@
                         ` : ''}
                         <a href="ontaphocky1.html"
                             class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-black uppercase tracking-wider transition-colors">
-                            🏠 Về cổng 6 môn
+                            🏠 Về cổng 7 môn
                         </a>
                         ${state.user ? `
                             <button type="button" onclick="window.ontapSyncNow()"
@@ -2989,6 +3083,33 @@
         }
     };
 
+    function countVietnameseWords(rawVal) {
+        const cleaned = String(rawVal || '').trim().replace(/[.,!?;:"“”()[\]]+/g, ' ').trim();
+        return cleaned ? cleaned.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function evaluateCriterion(crit, rawVal) {
+        if (!crit) return false;
+        const text = String(rawVal || '').trim();
+        const norm = normalizeTextAnswer(text);
+        if (!norm) return false;
+        if (crit.minWords && countVietnameseWords(text) < Number(crit.minWords)) {
+            return false;
+        }
+        if (Array.isArray(crit.allKeywords) && crit.allKeywords.length > 0) {
+            if (!crit.allKeywords.every((kw) => norm.includes(String(kw).toLowerCase()))) return false;
+        }
+        if (Array.isArray(crit.anyKeywords) && crit.anyKeywords.length > 0) {
+            const need = Number(crit.minKeywordMatches) || 1;
+            const hits = crit.anyKeywords.filter((kw) => norm.includes(String(kw).toLowerCase())).length;
+            if (hits < need) return false;
+        }
+        if (crit.requireAppositiveDash === true) {
+            if (!/\S+\s+[-–—]\s+\S+\s+\S+/u.test(text)) return false;
+        }
+        return true;
+    }
+
     function isSingleBlankCorrect(blankDef, rawVal) {
         if (!blankDef) return false;
         const inputType = blankDef.inputType || 'text';
@@ -3000,8 +3121,28 @@
         if (!norm) return false;
         const accepted = Array.isArray(blankDef.accepted)
             ? blankDef.accepted
-            : (Array.isArray(blankDef.acceptedAnswers) ? blankDef.acceptedAnswers : [blankDef.answer]);
-        return accepted.some((ans) => normalizeTextAnswer(ans) === norm);
+            : (Array.isArray(blankDef.acceptedAnswers) ? blankDef.acceptedAnswers : (blankDef.answer !== undefined ? [blankDef.answer] : []));
+        if (accepted.length > 0 && accepted.some((ans) => normalizeTextAnswer(ans) === norm)) {
+            return true;
+        }
+        if (blankDef.sentenceRule) {
+            const rule = blankDef.sentenceRule;
+            const minW = Number.isFinite(Number(rule.minWords)) ? Number(rule.minWords) : 5;
+            if (countVietnameseWords(rawVal) < minW) return false;
+            if (Array.isArray(rule.forbidKeywords) && rule.forbidKeywords.some((kw) => norm.includes(String(kw).toLowerCase()))) {
+                return false;
+            }
+            if (Array.isArray(rule.allKeywords) && rule.allKeywords.length > 0) {
+                if (!rule.allKeywords.every((kw) => norm.includes(String(kw).toLowerCase()))) return false;
+            }
+            if (Array.isArray(rule.anyKeywords) && rule.anyKeywords.length > 0) {
+                const need = Number(rule.minKeywordMatches) || 1;
+                const hits = rule.anyKeywords.filter((kw) => norm.includes(String(kw).toLowerCase())).length;
+                if (hits < need) return false;
+            }
+            return true;
+        }
+        return false;
     }
 
     window.ontapSelectMcq = function (exId, optKey) {
@@ -3033,15 +3174,23 @@
 
     window.ontapBlankInput = function (inputEl, exId, blankIdx) {
         if (!inputEl) return;
-        const len = Math.max(4, String(inputEl.value || '').length);
-        const newWidth = Math.min(260, Math.max(105, len * 13 + 36));
-        inputEl.style.width = `${newWidth}px`;
+        if (inputEl.dataset.fullWidth !== '1') {
+            const len = Math.max(4, String(inputEl.value || '').length);
+            const newWidth = Math.min(260, Math.max(105, len * 13 + 36));
+            inputEl.style.width = `${newWidth}px`;
+        }
 
         const prev = state.answers[exId] || { raw: '', values: [], isCorrect: false, checked: false, attempts: 0 };
         const values = Array.isArray(prev.values) ? [...prev.values] : [];
         values[blankIdx] = inputEl.value;
         state.answers[exId] = { ...prev, values, raw: values.join(' | ') };
         state.activeBlankTarget = { exId, idx: blankIdx };
+    };
+
+    window.ontapOpenTextInput = function (el, exId) {
+        if (!el) return;
+        const prev = state.answers[exId] || { raw: '', isCorrect: false, checked: false, attempts: 0 };
+        state.answers[exId] = { ...prev, raw: el.value };
     };
 
     window.ontapPickWordBank = function (exId, word) {
@@ -3221,6 +3370,42 @@
                 selected: [...selected],
                 isCorrect,
                 earnedPoints,
+                checked: true,
+                attempts: (prev.attempts || 0) + 1
+            };
+            return { status: isCorrect ? 'correct' : 'wrong', isCorrect, earnedPoints };
+        }
+
+        if (qType === 'open_text') {
+            const inputEl = document.getElementById(`input-ex-${exId}`);
+            const rawVal = inputEl ? inputEl.value : (state.answers[exId]?.raw || '');
+            const trimmed = String(rawVal || '').trim();
+            if (!trimmed) {
+                if (!silentEmpty) {
+                    showToast(`Bài ${exId}: Em hãy viết câu trả lời trước khi bấm chấm nhé!`, 'warning');
+                    if (inputEl) inputEl.focus();
+                }
+                return { status: 'invalid' };
+            }
+            const criteria = Array.isArray(ex.criteria) ? ex.criteria : [];
+            let sumPts = 0;
+            const missedHints = [];
+            criteria.forEach((crit) => {
+                if (evaluateCriterion(crit, trimmed)) {
+                    sumPts += Number(crit.points) || 0;
+                } else if (crit && crit.hint) {
+                    missedHints.push(safeHtml(crit.hint));
+                }
+            });
+            const earnedPoints = Math.min(ptsPerEx, roundScore(sumPts));
+            const isCorrect = Math.abs(earnedPoints - ptsPerEx) <= 1e-6;
+            const feedbackNote = missedHints.join('<br>');
+            const prev = state.answers[exId] || { attempts: 0 };
+            state.answers[exId] = {
+                raw: trimmed,
+                isCorrect,
+                earnedPoints,
+                feedbackNote,
                 checked: true,
                 attempts: (prev.attempts || 0) + 1
             };
